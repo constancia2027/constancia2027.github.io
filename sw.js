@@ -1,5 +1,6 @@
-const CACHE = 'constancia-v1';
-const ARQUIVOS = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'constancia-v2';
+const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+const ARQUIVOS = ['./', 'index.html', 'styles.css', 'auth.css', 'config.js', 'app.js', 'auth.js', 'manifest.json', 'icon-192.png', 'icon-512.png', SDK];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
@@ -11,10 +12,11 @@ self.addEventListener('activate', (e) => {
     .then(() => self.clients.claim()));
 });
 
-// Rede primeiro, cache quando estiver offline. Só arquivos do próprio app.
+// Rede primeiro, cache quando estiver offline. Só o app e o SDK; a API do Supabase não é cacheada.
 self.addEventListener('fetch', (e) => {
   const { request } = e;
-  if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
+  const doApp = new URL(request.url).origin === location.origin || request.url === SDK;
+  if (request.method !== 'GET' || !doApp) return;
   e.respondWith(fetch(request)
     .then((resposta) => {
       if (resposta.ok) {
