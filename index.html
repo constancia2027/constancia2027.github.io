@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12141a">
+  <meta name="color-scheme" content="dark">
+  <title>Constância 2027</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section class="tela" id="inicio">
+      <header class="semana">
+        <div class="semana-topo">
+          <button class="seta" data-semana="-1" aria-label="Semana anterior">‹</button>
+          <h1 id="periodo"></h1>
+          <button class="seta" data-semana="1" aria-label="Próxima semana">›</button>
+        </div>
+        <div class="dias" id="dias"></div>
+      </header>
+
+      <article class="progresso">
+        <div class="progresso-topo">
+          <strong id="pct">60%</strong>
+          <span>Sequência de 12 dias</span>
+        </div>
+        <div class="barra" role="progressbar" aria-label="Progresso do dia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60">
+          <i id="preenchimento"></i><b></b>
+        </div>
+        <p id="aviso">Falta 1 hábito para chegar aos 80% e manter a sequência.</p>
+      </article>
+
+      <section class="categoria">
+        <h2>Saúde</h2>
+        <label><input type="checkbox" checked><span>Beber 2 litros de água</span></label>
+        <label><input type="checkbox" checked><span>Treinar</span></label>
+        <label><input type="checkbox"><span>Dormir antes das 23h</span></label>
+      </section>
+      <section class="categoria">
+        <h2>Estudos</h2>
+        <label><input type="checkbox" checked><span>Ler 10 páginas</span></label>
+        <label><input type="checkbox"><span>Praticar inglês</span></label>
+      </section>
+    </section>
+
+    <section class="tela" id="metas" hidden><h1>Metas</h1><p>Suas metas individuais e em dupla vão aparecer aqui.</p></section>
+    <section class="tela" id="ranking" hidden><h1>Ranking</h1><p>O placar, o prêmio e os vencedores vão aparecer aqui.</p></section>
+    <section class="tela" id="perfil" hidden><h1>Perfil</h1><p>Seu perfil e o da sua dupla vão aparecer aqui.</p></section>
+  </main>
+
+  <nav aria-label="Principal">
+    <button data-tela="inicio" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>Início</button>
+    <button data-tela="metas"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Metas</button>
+    <button data-tela="ranking"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-10"/></svg>Ranking</button>
+    <button data-tela="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>Perfil</button>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>
