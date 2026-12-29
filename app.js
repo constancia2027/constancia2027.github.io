@@ -72,15 +72,8 @@ document.body.append(dialogo);
 const form = dialogo.querySelector('form');
 
 /* ---------- Regra de histórico ---------- */
-// Dia (ou semana) passado: muda só ele. Atual ou futuro: muda de hoje em diante.
-function intervalo(tipo) {
-  const unidade = tipo === 'semanal' ? segunda : (d) => d;
-  const sel = unidade(selecionado);
-  const atual = unidade(hoje());
-  if (sel >= atual) return { de: iso(atual), ate: null };
-  return { de: iso(sel), ate: iso(tipo === 'semanal' ? somarDias(sel, 6) : sel) };
-}
-
+// Cada versão de um hábito é um snapshot válido de "inicio" até "fim".
+// Toda ação feita no dia D vale de D em diante; nada antes de D muda.
 const valeEm = (h, data) => h.inicio <= data && (!h.fim || h.fim >= data);
 
 /* ---------- Dados ---------- */
@@ -89,6 +82,13 @@ async function checar(consulta) {
   if (error) throw error;
   return data;
 }
+
+const createHabit = (D, habito) =>
+  checar(db.from('habits').insert({ ...habito, inicio: D }));
+const editHabitFromDate = (habitId, D, changes) =>
+  checar(db.rpc('alterar_habito', { p_id: habitId, p_de: D, p_novo: changes }));
+const deleteHabitFromDate = (habitId, D) =>
+  checar(db.rpc('alterar_habito', { p_id: habitId, p_de: D }));
 
 async function carregar() {
   if (!usuario) return;
@@ -115,18 +115,16 @@ async function carregar() {
 /* ---------- Tela ---------- */
 function habitosDoDia() {
   const data = iso(selecionado);
-  const ini = iso(segunda(selecionado));
-  const fim = iso(somarDias(segunda(selecionado), 6));
+  // Marcações da semana somam todas as versões do mesmo hábito
+  const vezesNaSemana = (serie) => registros.filter((r) => r.concluido && !r.removido
+    && habitos.some((v) => v.id === r.habit_id && v.serie_id === serie && valeEm(v, r.data))).length;
+
   return habitos.flatMap((h) => {
+    if (!valeEm(h, data)) return [];
+    if (h.tipo === 'diario' && !h.dias_semana.includes(diaSemana(selecionado))) return [];
     const log = registros.find((r) => r.habit_id === h.id && r.data === data);
-    const semanal = h.tipo === 'semanal';
-    const aparece = semanal
-      // uma versão encerrada antes de começar (fim < inicio) não aparece
-      ? h.inicio <= fim && (!h.fim || (h.fim >= ini && h.fim >= h.inicio))
-      : valeEm(h, data) && h.dias_semana.includes(diaSemana(selecionado));
-    if (!aparece || log?.removido) return [];
-    const vezes = registros.filter((r) => r.habit_id === h.id && r.concluido).length;
-    return [{ ...h, feito: !!log?.concluido, vezes }];
+    if (log?.removido) return [];
+    return [{ ...h, feito: !!log?.concluido, vezes: vezesNaSemana(h.serie_id) }];
   });
 }
 
@@ -209,6 +207,7 @@ function marcar(id, concluido) {
 
 /* ---------- Criar, editar, remover ---------- */
 let editando = null;
+let dataAlvo = null; // o dia D em que o diálogo foi aberto
 
 function ajustarCampos() {
   const semanal = form.tipo.value === 'semanal';
@@ -218,10 +217,8 @@ function ajustarCampos() {
   $('#campo-nova').hidden = cat !== 'nova';
   form.nova.required = cat === 'nova';
   $('#renomear').hidden = !cat || cat === 'nova';
-  const { de, ate } = intervalo(form.tipo.value);
-  const br = (s) => curta(new Date(`${s}T00:00`));
-  $('#escopo').textContent = !ate ? (semanal ? 'Vale desta semana em diante.' : 'Vale de hoje em diante.')
-    : semanal ? `Vale só para a semana de ${br(de)}.` : `Vale só para ${br(de)}.`;
+  $('#escopo').textContent = dataAlvo === iso(hoje()) ? 'Vale de hoje em diante.'
+    : `Vale de ${curta(new Date(`${dataAlvo}T00:00`))} em diante. Os dias anteriores não mudam.`;
 }
 
 function opcoesCategoria(valor) {
@@ -234,6 +231,7 @@ function opcoesCategoria(valor) {
 
 function abrir(h) {
   editando = h;
+  dataAlvo = iso(selecionado);
   form.reset();
   $('#erro-habito').textContent = '';
   opcoesCategoria(h?.category_id ?? '');
@@ -286,17 +284,15 @@ form.onsubmit = (e) => {
       dias_semana: tipo === 'diario' ? dias : [1, 2, 3, 4, 5, 6, 7],
       meta: tipo === 'semanal' ? Number(form.meta.value || 1) : 1,
     };
-    const { de, ate } = intervalo(tipo);
-    await checar(editando
-      ? db.rpc('alterar_habito', { p_id: editando.id, p_de: de, p_ate: ate, p_novo: habito })
-      : db.from('habits').insert({ ...habito, inicio: de, fim: ate }));
+    await (editando
+      ? editHabitFromDate(editando.id, dataAlvo, habito)
+      : createHabit(dataAlvo, habito));
   });
 };
 
 $('#remover').onclick = () => {
   if (!confirm(`Remover "${editando.nome}"? ${$('#escopo').textContent}`)) return;
-  const { de, ate } = intervalo(editando.tipo);
-  executar(() => checar(db.rpc('alterar_habito', { p_id: editando.id, p_de: de, p_ate: ate })));
+  executar(() => deleteHabitFromDate(editando.id, dataAlvo));
 };
 // O nome da categoria é só um rótulo: renomear vale também para o histórico
 $('#renomear').onclick = () => {
