@@ -35,3 +35,8 @@ nav button{flex:1;max-width:120px;padding:10px 0;font-size:.75rem;color:var(--su
 nav [aria-current]{color:var(--destaque)}
 nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.mapa{margin:28px 0}
+.mapa h2{font-size:.875rem;color:var(--suave);margin-bottom:8px}
+.mapa-rolagem{overflow-x:auto;direction:rtl}
+.mapa-grade{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);grid-auto-columns:14px;gap:3px;width:max-content;direction:ltr}
+.mapa-grade i{border:1px solid var(--linha);border-radius:3px}
