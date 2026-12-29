@@ -1,6 +1,6 @@
-const CACHE = 'constancia-v5';
+const CACHE = 'constancia-v6';
 const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
-const ARQUIVOS = ['./', 'index.html', 'styles.css', 'auth.css', 'config.js', 'app.js', 'historico.js', 'diario.js', 'auth.js', 'manifest.json', 'icon-192.png', 'icon-512.png', SDK];
+const ARQUIVOS = ['./', 'index.html', 'styles.css', 'auth.css', 'config.js', 'app.js', 'historico.js', 'diario.js', 'dupla.js', 'auth.js', 'manifest.json', 'icon-192.png', 'icon-512.png', SDK];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
