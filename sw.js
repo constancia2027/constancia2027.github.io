@@ -1,9 +1,12 @@
-const CACHE = 'constancia-v6';
+const CACHE = 'constancia-v7';
 const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
-const ARQUIVOS = ['./', 'index.html', 'styles.css', 'auth.css', 'config.js', 'app.js', 'historico.js', 'diario.js', 'dupla.js', 'auth.js', 'manifest.json', 'icon-192.png', 'icon-512.png', SDK];
+const ARQUIVOS = ['./', 'index.html', 'styles.css', 'auth.css', 'config.js', 'app.js', 'historico.js', 'diario.js', 'dupla.js', 'metas.js', 'ranking.js', 'auth.js', 'manifest.json', 'icon-192.png', 'icon-512.png', SDK];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
+  // "reload" ignora o cache HTTP, para não instalar arquivos antigos
+  e.waitUntil(caches.open(CACHE)
+    .then((c) => c.addAll(ARQUIVOS.map((u) => new Request(u, { cache: 'reload', mode: 'cors' }))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -25,5 +28,6 @@ self.addEventListener('fetch', (e) => {
       }
       return resposta;
     })
-    .catch(() => caches.match(request)));
+    .catch(async () => (await caches.match(request, { ignoreSearch: true }))
+      ?? (request.mode === 'navigate' ? caches.match('index.html') : Response.error())));
 });

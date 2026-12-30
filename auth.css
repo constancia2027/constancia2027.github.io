@@ -8,3 +8,11 @@
 #erro-login:empty{display:none}
 #erro-login{font-size:.875rem;color:#ff8a80}
 #sair{margin-top:24px}
+
+/* Ajustes mobile */
+input:not([type=checkbox]),select,textarea{font-size:16px!important} /* evita o zoom do iOS ao focar */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100dvh;-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+dialog{max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain}
+main{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}

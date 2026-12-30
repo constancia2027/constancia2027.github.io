@@ -37,33 +37,21 @@
 
         <article class="progresso">
           <div class="progresso-topo">
-            <strong id="pct">60%</strong>
+            <strong id="pct">—</strong>
             <span></span>
           </div>
-          <div class="barra" role="progressbar" aria-label="Progresso do dia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60">
+          <div class="barra" role="progressbar" aria-label="Progresso do dia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <i id="preenchimento"></i><b></b>
           </div>
-          <p id="aviso">Falta 1 hábito para chegar aos 80% e manter a sequência.</p>
+          <p id="aviso">Carregando…</p>
         </article>
-
-        <section class="categoria">
-          <h2>Saúde</h2>
-          <label><input type="checkbox" checked><span>Beber 2 litros de água</span></label>
-          <label><input type="checkbox" checked><span>Treinar</span></label>
-          <label><input type="checkbox"><span>Dormir antes das 23h</span></label>
-        </section>
-        <section class="categoria">
-          <h2>Estudos</h2>
-          <label><input type="checkbox" checked><span>Ler 10 páginas</span></label>
-          <label><input type="checkbox"><span>Praticar inglês</span></label>
-        </section>
       </section>
 
       <section class="tela" id="diario" hidden></section>
-      <section class="tela" id="metas" hidden><h1>Metas</h1><p>Suas metas individuais e em dupla vão aparecer aqui.</p></section>
-      <section class="tela" id="ranking" hidden><h1>Ranking</h1><p>O placar, o prêmio e os vencedores vão aparecer aqui.</p></section>
+      <section class="tela" id="metas" hidden></section>
+      <section class="tela" id="ranking" hidden></section>
       <section class="tela" id="perfil" hidden>
-        <h1>Perfil</h1><p>Seu perfil e o da sua dupla vão aparecer aqui.</p>
+        <h1>Perfil</h1>
         <button class="botao" id="sair" style="padding:0 24px">Sair</button>
       </section>
     </main>
@@ -84,6 +72,7 @@
   <script src="diario.js"></script>
   <script src="dupla.js"></script>
   <script src="metas.js"></script>
+  <script src="ranking.js"></script>
   <script src="auth.js"></script>
 </body>
 </html>
