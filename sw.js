@@ -1,11 +1,11 @@
-const CACHE = 'constancia-v7';
+// Mudou qualquer arquivo do app? Aumente a versão, senão o celular continua com o antigo.
+const CACHE = 'constancia-v8';
 const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
-const ARQUIVOS = ['./', 'index.html', 'styles.css', 'auth.css', 'config.js', 'app.js', 'historico.js', 'diario.js', 'dupla.js', 'metas.js', 'ranking.js', 'auth.js', 'manifest.json', 'icon-192.png', 'icon-512.png', SDK];
+const ARQUIVOS = ['./', 'index.html', 'styles.css', 'auth.css', 'config.js', 'app.js', 'historico.js', 'diario.js', 'dupla.js', 'metas.js', 'rapido.js', 'auth.js', 'manifest.json', 'icon-192.png', 'icon-512.png', SDK];
 
 self.addEventListener('install', (e) => {
-  // "reload" ignora o cache HTTP, para não instalar arquivos antigos
   e.waitUntil(caches.open(CACHE)
-    .then((c) => c.addAll(ARQUIVOS.map((u) => new Request(u, { cache: 'reload', mode: 'cors' }))))
+    .then((c) => c.addAll(ARQUIVOS.map((u) => new Request(u, { cache: 'reload' }))))
     .then(() => self.skipWaiting()));
 });
 
@@ -15,19 +15,12 @@ self.addEventListener('activate', (e) => {
     .then(() => self.clients.claim()));
 });
 
-// Rede primeiro, cache quando estiver offline. Só o app e o SDK; a API do Supabase não é cacheada.
+// Cache primeiro para o app e o SDK (abre sem esperar a rede). A API do Supabase não passa por aqui.
 self.addEventListener('fetch', (e) => {
   const { request } = e;
   const doApp = new URL(request.url).origin === location.origin || request.url === SDK;
   if (request.method !== 'GET' || !doApp) return;
-  e.respondWith(fetch(request)
-    .then((resposta) => {
-      if (resposta.ok) {
-        const copia = resposta.clone();
-        e.waitUntil(caches.open(CACHE).then((c) => c.put(request, copia)));
-      }
-      return resposta;
-    })
-    .catch(async () => (await caches.match(request, { ignoreSearch: true }))
-      ?? (request.mode === 'navigate' ? caches.match('index.html') : Response.error())));
+  e.respondWith(caches.open(CACHE)
+    .then((c) => c.match(request))
+    .then((salvo) => salvo || fetch(request)));
 });
