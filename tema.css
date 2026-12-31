@@ -1,0 +1,83 @@
+/* Tema. Os prefixos "body" vencem os estilos injetados pelos .js */
+:root{--fundo:#101218;--superficie:#1a1d26;--linha:#2b2f3c;--texto:#f0f1f5;--suave:#969db0;--raio:18px;--num:ui-rounded,system-ui,sans-serif}
+body main{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+body h1{font-size:1.5rem;font-weight:700;letter-spacing:-.02em}
+body .tela h2{font-size:.9375rem;font-weight:600;color:var(--suave)}
+body button:active{opacity:.7}
+
+/* Semana */
+body #periodo{font-size:1.0625rem}
+body .dias{margin:8px 0 16px}
+body .dias button{min-height:60px;border-radius:30px}
+body .dias b{font-family:var(--num)}
+body .dias [aria-pressed=true]{background:var(--destaque);color:var(--fundo)}
+body .dias [aria-pressed=true] b{color:var(--fundo)}
+
+/* Progresso */
+body .progresso{border-radius:24px;padding:22px}
+body .progresso-topo{align-items:center}
+body .progresso strong{font:700 3.5rem/1 var(--num);letter-spacing:-.03em}
+body .progresso span{padding:6px 12px;border-radius:20px;background:color-mix(in srgb,var(--destaque) 14%,transparent);font-weight:600}
+body .progresso span:empty{display:none}
+body .barra{height:12px}
+body .barra b{top:0;height:12px;background:var(--fundo)}
+
+/* Hábitos: um bloco por categoria */
+body .categoria{margin-top:24px}
+body .categoria h2{margin:0 4px 8px}
+body .linha{background:var(--superficie);padding:0 4px 0 16px;border-bottom:1px solid var(--linha)}
+body .categoria h2+.linha{border-radius:var(--raio) var(--raio) 0 0}
+body .categoria .linha:last-child{border:0;border-radius:0 0 var(--raio) var(--raio)}
+body .categoria h2+.linha:last-child{border-radius:var(--raio)}
+body .linha label{min-height:60px}
+body .linha small{font-size:.75rem;white-space:nowrap}
+body input[type=checkbox]{width:26px;height:26px;border-radius:50%}
+
+/* Botão principal flutuante */
+body #inicio .acoes{position:sticky;bottom:calc(80px + env(safe-area-inset-bottom));justify-content:flex-end;pointer-events:none;z-index:2}
+body #inicio .acoes .botao{flex:none!important;pointer-events:auto;padding:0 24px;border-radius:28px;box-shadow:0 8px 24px #0008}
+body .botao{border-radius:14px}
+
+/* Alternador Eu / Dupla e Semana / Mês */
+body .quem,body .memorias-donos{display:flex;gap:4px;padding:4px;margin-bottom:16px;background:var(--superficie);border-radius:30px}
+body .quem:empty,body .memorias-donos:empty{display:none}
+body .quem button,body .memorias-donos button{flex:1;border:0;min-height:40px;border-radius:24px;color:var(--suave)}
+body .quem [aria-pressed=true],body .memorias-donos [aria-pressed=true]{background:var(--linha);color:var(--texto);font-weight:600}
+
+/* Cartões */
+body .mapa,body .meta,body .placar div,body .vencedor,body .memorias article,body .perfil form{background:var(--superficie);border:0;border-radius:var(--raio);padding:16px}
+body .mapa h2{margin-bottom:12px}
+body .meta{margin-top:10px}
+body .meta .anel{background:radial-gradient(closest-side,var(--superficie) 78%,transparent 80% 99%,var(--superficie)),conic-gradient(var(--cor) var(--pct),var(--linha) 0)}
+body .metas-grupo h2{margin-bottom:4px}
+body .placar{display:grid;gap:10px;margin-top:12px}
+body .placar b{font-family:var(--num);font-size:1.75rem}
+body .vencedor{margin-top:10px}
+body .numeros div{border-radius:var(--raio)}
+body .numeros strong{font-family:var(--num)}
+body .perfil-foto,body .perfil-foto img{width:84px;height:84px}
+
+/* Campos */
+body .meta form input,body .premio input,body .diario textarea,body .diario input[type=date],body .perfil input[name=nome],body .login input,body dialog[open] input:not([type=checkbox]),body dialog[open] select{height:48px;background:var(--fundo);border:1px solid var(--linha);border-radius:14px}
+body .diario textarea,body .diario input[type=date]{background:var(--superficie)}
+body .diario textarea{height:auto;min-height:120px}
+
+/* Diálogos sobem de baixo, ao alcance do polegar */
+body dialog[open]{margin:auto auto 0;width:100%;max-width:480px;max-height:90dvh;border:0;border-radius:28px 28px 0 0;padding:24px 20px calc(16px + env(safe-area-inset-bottom))}
+body dialog fieldset{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+body dialog fieldset label{position:relative;justify-content:center;align-items:center;min-height:44px;border-radius:22px;background:var(--fundo);font-size:.8125rem;color:var(--suave)}
+body dialog fieldset input{position:absolute;opacity:0}
+body dialog fieldset label:has(:checked){background:var(--destaque);color:var(--fundo);font-weight:600}
+body dialog fieldset label:has(:focus-visible){outline:2px solid var(--texto)}
+body dialog fieldset input:checked+span{color:inherit;text-decoration:none}
+body dialog form>button[type=button]{min-height:44px;color:var(--suave)}
+body dialog form>#remover,body dialog form>[data-apagar]{color:#ff8a80}
+
+/* Navegação */
+body nav{background:color-mix(in srgb,var(--superficie) 90%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:0;z-index:5}
+body nav button{padding:8px 0}
+body nav svg{width:56px;height:30px;padding:4px 17px;border-radius:20px}
+body nav [aria-current]{color:var(--texto);font-weight:600}
+body nav [aria-current] svg{color:var(--destaque);background:color-mix(in srgb,var(--destaque) 16%,transparent)}
+
+body #sair{width:100%;background:none;color:var(--suave);border:1px solid var(--linha)}
